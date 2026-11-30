@@ -13,7 +13,7 @@ catalog:
   # a pull request (Dependabot's lint-format group), where the disable-reason
   # canary test runs (ADR-0008).
   oxlint: 1.94.0
-  oxlint-tsgolint: 7.0.2007
+  oxlint-tsgolint: 7.0.2008
   pngjs: 7.0.0
   typescript: 7.0.2
   vitest: 5.0.5
