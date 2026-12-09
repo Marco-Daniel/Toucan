@@ -1,47 +1,43 @@
-Toucan 1.1.0 moves the optional sidebar block into the Explorer, where it no longer needs a bar of its own.
+Toucan 1.2.0 lets you choose how large the glyph in the sidebar block is, and makes it a little smaller by default.
 
 ## What's new
 
-- **The sidebar block lives in the Explorer.** It used to sit in the secondary sidebar; now it's a section of the Explorer, below the folder tree. In a workspace where the block was already on, it first shows as a collapsed **Toucan** header at the bottom: open it once and VS Code remembers. When you turn `toucan.sidebarBlock.enabled` on while the window runs, Toucan opens it for you, once, in the window you're working in (switching the sidebar to the Explorer if it showed Search or Source Control). Otherwise Toucan never switches the sidebar's view and never re-opens a block you collapsed. You can drag the block anywhere, to the top of the Explorer say, and VS Code remembers the place. ([#37](https://github.com/Marco-Daniel/Toucan/pull/37))
-- **Hiding is simple.** **Hide** from the block's `…` menu, or **Toucan: Toggle Sidebar Block**, hides it, and it stays hidden in this workspace until you run Toggle Sidebar Block again, which also opens a block that is merely collapsed. Collapsing it, showing another view or hiding the sidebar never hides it for good. ([#37](https://github.com/Marco-Daniel/Toucan/pull/37))
-- **The `unfocused` mode is gone.** `toucan.sidebarBlock.visibility` and a repository's `sidebarBlock` field are deprecated and ignored; the block is shown while it's on, until you hide it. A leftover value does nothing, and the settings will be removed in a later release. ([#37](https://github.com/Marco-Daniel/Toucan/pull/37))
-
-### After updating
-
-If the secondary sidebar was showing the block when you updated, it may stay open and empty once: close it with the bar's **×**. If you had closed the old block before, it shows again in the Explorer: hide it once with **Hide** if you don't want it.
+- **Glyph size for the sidebar block.** The new setting `toucan.sidebarBlock.glyphSize` sets the glyph's height: `small` (32 px), `medium` (48 px) or `large` (64 px). The default is `medium`, a little smaller than the fixed 64 px of earlier versions; choose `large` for the old look. A change applies at once, without a reload. ([#83](https://github.com/Marco-Daniel/Toucan/pull/83))
+- **The deprecated visibility settings are gone.** `toucan.sidebarBlock.visibility` and a repository's `sidebarBlock` field have been ignored since 1.1.0 and are now removed. A leftover value still does nothing: VS Code marks it as unknown, and Toucan's output channel logs a repository's `sidebarBlock` as an unknown key, so you know it can go. ([#68](https://github.com/Marco-Daniel/Toucan/pull/68))
 
 ### Behind the scenes
 
 For contributors; the extension works the same.
 
-- **ADR-0016:** Toucan targets VS Code only; other editors may install the VSIX from the GitHub releases, with best-effort support. ([#35](https://github.com/Marco-Daniel/Toucan/pull/35))
-- **The website** links Toucan on the Marketplace and shows the 1.0.0 changelog. ([#34](https://github.com/Marco-Daniel/Toucan/pull/34), [#36](https://github.com/Marco-Daniel/Toucan/pull/36))
+- **Dependencies** are pinned to exact versions ([#74](https://github.com/Marco-Daniel/Toucan/pull/74)) and updated ([#40](https://github.com/Marco-Daniel/Toucan/pull/40), [#42](https://github.com/Marco-Daniel/Toucan/pull/42), [#46](https://github.com/Marco-Daniel/Toucan/pull/46), [#49](https://github.com/Marco-Daniel/Toucan/pull/49), [#51](https://github.com/Marco-Daniel/Toucan/pull/51), [#53](https://github.com/Marco-Daniel/Toucan/pull/53), [#55](https://github.com/Marco-Daniel/Toucan/pull/55)), including fixes for published advisories in development tools ([#45](https://github.com/Marco-Daniel/Toucan/pull/45), [#48](https://github.com/Marco-Daniel/Toucan/pull/48), [#50](https://github.com/Marco-Daniel/Toucan/pull/50), [#82](https://github.com/Marco-Daniel/Toucan/pull/82)).
+- **Tests and lint:** more tests closing mutation-testing gaps ([#69](https://github.com/Marco-Daniel/Toucan/pull/69), [#70](https://github.com/Marco-Daniel/Toucan/pull/70)), fewer lint suppressions, each with a stated reason ([#66](https://github.com/Marco-Daniel/Toucan/pull/66), [#72](https://github.com/Marco-Daniel/Toucan/pull/72)), and the Set Glyph picker takes its separator from VS Code itself ([#56](https://github.com/Marco-Daniel/Toucan/pull/56)).
+- **Repository:** housekeeping lifted three decisions into ADRs and closed the v1 plans ([#64](https://github.com/Marco-Daniel/Toucan/pull/64)), the docs-sync skill was retired ([#65](https://github.com/Marco-Daniel/Toucan/pull/65)), and the site's changelog shows 1.1.0 ([#39](https://github.com/Marco-Daniel/Toucan/pull/39)).
 
-The version bump is [#38](https://github.com/Marco-Daniel/Toucan/pull/38).
+The version bump is [#84](https://github.com/Marco-Daniel/Toucan/pull/84).
 
 ## Install
 
 From the Marketplace: in VS Code, open the Extensions view and search for **Toucan**, or run `code --install-extension marco-daniel.toucan`.
 
-Or download `toucan-1.1.0.vsix` below, then either:
+Or download `toucan-1.2.0.vsix` below, then either:
 
 - in VS Code: Extensions view → `…` → **Install from VSIX…**, or
-- from a terminal: `code --install-extension toucan-1.1.0.vsix`
+- from a terminal: `code --install-extension toucan-1.2.0.vsix`
 
-Installing over 1.0.0 keeps your settings.
+Installing over 1.1.0 keeps your settings.
 
 SHA-256: `{{sha256}}`
 
 To check the download was built by this repository's release workflow:
 
 ```sh
-gh attestation verify toucan-1.1.0.vsix --repo Marco-Daniel/Toucan
+gh attestation verify toucan-1.2.0.vsix --repo Marco-Daniel/Toucan
 ```
 
 ## Good to know
 
 - Toucan is a VS Code extension; Cursor, VSCodium and Windsurf aren't supported (see ADR-0016 in the repository), though their users may install the VSIX above where their VS Code base is recent enough.
-- [v1.0.0](https://github.com/Marco-Daniel/Toucan/releases/tag/v1.0.0) and earlier are still available.
+- [v1.1.0](https://github.com/Marco-Daniel/Toucan/releases/tag/v1.1.0) and earlier are still available.
 
 The full review history of each change is in its PR.
 
