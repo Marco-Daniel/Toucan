@@ -118,7 +118,7 @@ export class SidebarBlock implements WebviewViewProvider, Disposable {
   }
 
   /**
-   * After a change to the enabled setting or the style: the context keys first,
+   * After a change to a sidebar block setting: the context keys first,
    * so the view exists when the controller reveals a block that was turned on.
    */
   async settingsChanged(): Promise<void> {

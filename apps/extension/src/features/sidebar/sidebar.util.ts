@@ -102,7 +102,7 @@ export class SidebarController {
     this.settingWasOn = settings().settingOn;
   }
 
-  /** After a change to the enabled setting or the style, once the context keys are set. */
+  /** After a change to a sidebar block setting, once the context keys are set. */
   settingsChanged(): void {
     if (this.disposed) {
       return;
