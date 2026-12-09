@@ -383,34 +383,71 @@ describe("SidebarController, debug log", () => {
 
 describe("resolveSidebarSettings", () => {
   it("is enabled only for a repo with a color and the setting on", () => {
-    expect(resolveSidebarSettings({ enabled: true, style: "full", repo: undefined }).enabled).toBe(
-      false,
-    );
-    expect(resolveSidebarSettings({ enabled: false, style: "full", repo: {} }).enabled).toBe(false);
-    expect(resolveSidebarSettings({ enabled: "yes", style: "full", repo: {} }).enabled).toBe(false);
+    expect(
+      resolveSidebarSettings({
+        enabled: true,
+        style: "full",
+        glyphSize: undefined,
+        repo: undefined,
+      }).enabled,
+    ).toBe(false);
+    expect(
+      resolveSidebarSettings({ enabled: false, style: "full", glyphSize: undefined, repo: {} })
+        .enabled,
+    ).toBe(false);
+    expect(
+      resolveSidebarSettings({ enabled: "yes", style: "full", glyphSize: undefined, repo: {} })
+        .enabled,
+    ).toBe(false);
     // The setting alone is on even without a repo color: the reveal keys off it.
     expect(
-      resolveSidebarSettings({ enabled: true, style: "full", repo: undefined }).settingOn,
+      resolveSidebarSettings({
+        enabled: true,
+        style: "full",
+        glyphSize: undefined,
+        repo: undefined,
+      }).settingOn,
     ).toBe(true);
-    expect(resolveSidebarSettings({ enabled: "yes", style: "full", repo: {} }).settingOn).toBe(
-      false,
-    );
-    expect(resolveSidebarSettings({ enabled: true, style: "full", repo: {} }).enabled).toBe(true);
+    expect(
+      resolveSidebarSettings({ enabled: "yes", style: "full", glyphSize: undefined, repo: {} })
+        .settingOn,
+    ).toBe(false);
+    expect(
+      resolveSidebarSettings({ enabled: true, style: "full", glyphSize: undefined, repo: {} })
+        .enabled,
+    ).toBe(true);
   });
 
   it("shows the block for a repo whose entry still says sidebarBlock: unfocused (sidebar-explorer/0002)", () => {
     const repo = parseRepos({
       webshop: { background: "#e91e63", sidebarBlock: "unfocused" },
     }).repos.get("webshop");
-    expect(resolveSidebarSettings({ enabled: true, style: "muted", repo })).toEqual({
+    expect(
+      resolveSidebarSettings({ enabled: true, style: "muted", glyphSize: undefined, repo }),
+    ).toEqual({
       enabled: true,
       settingOn: true,
       style: "muted",
+      glyphSize: "medium",
     });
   });
 
   it("keeps a valid style and falls back to full for anything else", () => {
-    expect(resolveSidebarSettings({ enabled: true, style: "muted", repo: {} }).style).toBe("muted");
-    expect(resolveSidebarSettings({ enabled: true, style: "loud", repo: {} }).style).toBe("full");
+    expect(
+      resolveSidebarSettings({ enabled: true, style: "muted", glyphSize: undefined, repo: {} })
+        .style,
+    ).toBe("muted");
+    expect(
+      resolveSidebarSettings({ enabled: true, style: "loud", glyphSize: undefined, repo: {} })
+        .style,
+    ).toBe("full");
+  });
+
+  it("keeps a valid glyph size and falls back to medium for anything else", () => {
+    const sizes = ["small", "large", "huge", 48].map(
+      (glyphSize) =>
+        resolveSidebarSettings({ enabled: true, style: "full", glyphSize, repo: {} }).glyphSize,
+    );
+    expect(sizes).toEqual(["small", "large", "medium", "medium"]);
   });
 });

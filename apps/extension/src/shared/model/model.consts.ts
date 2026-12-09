@@ -20,3 +20,6 @@ export const RETIRED_GLYPHS = ["double-circle", "check-circle"] as const;
 
 /** Sidebar block styles (toucan-v1/0013). */
 export const SIDEBAR_STYLES = ["full", "muted"] as const;
+
+/** Glyph sizes of the sidebar block. */
+export const SIDEBAR_GLYPH_SIZES = ["small", "medium", "large"] as const;

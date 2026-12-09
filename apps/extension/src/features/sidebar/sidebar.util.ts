@@ -4,10 +4,10 @@ import { createTimer } from "../../shared/async/timer.util.ts";
 import { handOff } from "../../shared/async/handOff.util.ts";
 
 // import consts
-import { SIDEBAR_STYLES } from "../../shared/model/model.consts.ts";
+import { SIDEBAR_GLYPH_SIZES, SIDEBAR_STYLES } from "../../shared/model/model.consts.ts";
 
 // import types
-import type { SidebarStyle } from "../../shared/model/model.types.ts";
+import type { SidebarGlyphSize, SidebarStyle } from "../../shared/model/model.types.ts";
 
 /** How long a disposed view must stay gone before it counts as a Hide (sidebar-explorer/0006). */
 export const REMEMBER_CLOSE_DELAY_MS = 1500;
@@ -19,23 +19,31 @@ export interface SidebarSettings {
   settingOn: boolean;
 }
 
+/** How the block looks: the settings that only change its page. */
+export interface SidebarLook {
+  style: SidebarStyle;
+  glyphSize: SidebarGlyphSize;
+}
+
 interface ResolveSidebarSettingsArgs {
   enabled: unknown;
   style: unknown;
+  glyphSize: unknown;
   repo: object | undefined;
 }
 
 /**
  * The block's effective settings from the raw setting values: enabled only for
- * a repo with a color; an unexpected style falls back to the default.
+ * a repo with a color; an unexpected style or glyph size falls back to the default.
  */
 export function resolveSidebarSettings(
   input: ResolveSidebarSettingsArgs,
-): SidebarSettings & { style: SidebarStyle } {
+): SidebarSettings & SidebarLook {
   return {
     enabled: input.repo !== undefined && input.enabled === true,
     settingOn: input.enabled === true,
     style: isOneOf(SIDEBAR_STYLES, input.style) ? input.style : "full",
+    glyphSize: isOneOf(SIDEBAR_GLYPH_SIZES, input.glyphSize) ? input.glyphSize : "medium",
   };
 }
 
@@ -94,7 +102,7 @@ export class SidebarController {
     this.settingWasOn = settings().settingOn;
   }
 
-  /** After a change to the enabled setting or the style, once the context keys are set. */
+  /** After a change to a sidebar block setting, once the context keys are set. */
   settingsChanged(): void {
     if (this.disposed) {
       return;

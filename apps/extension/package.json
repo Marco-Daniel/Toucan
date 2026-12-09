@@ -180,6 +180,22 @@
           ],
           "description": "How strongly the sidebar block is colored."
         },
+        "toucan.sidebarBlock.glyphSize": {
+          "type": "string",
+          "scope": "application",
+          "default": "medium",
+          "enum": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "enumDescriptions": [
+            "32 pixels high.",
+            "48 pixels high.",
+            "64 pixels high."
+          ],
+          "description": "How large the glyph in the sidebar block is."
+        },
         "toucan.experimental.searchEmoji": {
           "type": "boolean",
           "scope": "application",

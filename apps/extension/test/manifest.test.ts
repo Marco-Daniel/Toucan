@@ -79,6 +79,7 @@ describe("package.json sidebar block", () => {
       "toucan.repos",
       "toucan.sidebarBlock.enabled",
       "toucan.sidebarBlock.style",
+      "toucan.sidebarBlock.glyphSize",
       "toucan.experimental.searchEmoji",
     ]);
   });

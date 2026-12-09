@@ -31,7 +31,7 @@ Every window shows the repository's glyph and name on the left of the status bar
 
 ![The sidebar block in the Explorer: the repository's glyph and name on its color](media/readme/sidebar-block.png)
 
-An opt-in block in the Explorer shows the repository's glyph large, with its name underneath, in the repository color. Turn it on with [`toucan.sidebarBlock.enabled`](#toucansidebarblockenabled) or [Toggle Sidebar Block](#toggle-sidebar-block), and choose how strongly it's colored with [`toucan.sidebarBlock.style`](#toucansidebarblockstyle).
+An opt-in block in the Explorer shows the repository's glyph large, with its name underneath, in the repository color. Turn it on with [`toucan.sidebarBlock.enabled`](#toucansidebarblockenabled) or [Toggle Sidebar Block](#toggle-sidebar-block), choose how strongly it's colored with [`toucan.sidebarBlock.style`](#toucansidebarblockstyle), and how large the glyph is with [`toucan.sidebarBlock.glyphSize`](#toucansidebarblockglyphsize).
 
 VS Code places the block among the Explorer's sections, below the folder tree by default. Drag it where you like (to the top, say) and VS Code remembers the place.
 
@@ -133,6 +133,10 @@ Shows the [sidebar block](#sidebar-block) in the Explorer, for repositories with
 
 How strongly the sidebar block is colored: `full` (default) is the solid repository color, as in the [sidebar block](#sidebar-block) image; `muted` is a faint tint with the glyph in full color and the name in the theme's text color.
 
+### toucan.sidebarBlock.glyphSize
+
+How large the glyph in the [sidebar block](#sidebar-block) is: `small` (32 px), `medium` (48 px, default) or `large` (64 px).
+
 ### toucan.experimental.searchEmoji
 
 ![A colored emoji in front of the title in the search bar](media/readme/search-emoji.png)
@@ -143,12 +147,13 @@ Shows the [search emoji](#search-emoji-experimental) in the Command Center label
 
 <!-- configs -->
 
-| Key                               | Description                                                                                                                                                                                                           | Type      | Default  |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------- |
-| `toucan.repos`                    | Colors per repository, keyed by workspace folder name. A value is either a color string (the Command Center background; everything else is derived) or an object with a required `background` and optional overrides. | `object`  | `{}`     |
-| `toucan.sidebarBlock.enabled`     | Show a block in the repository color in the Explorer.                                                                                                                                                                 | `boolean` | `false`  |
-| `toucan.sidebarBlock.style`       | How strongly the sidebar block is colored.                                                                                                                                                                            | `string`  | `"full"` |
-| `toucan.experimental.searchEmoji` | **Experimental.** Show a colored emoji in the Command Center label. Changes `window.title` (Toucan asks first) and relies on internal VS Code behavior that may break in any release.                                 | `boolean` | `false`  |
+| Key                               | Description                                                                                                                                                                                                           | Type      | Default    |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ---------- |
+| `toucan.repos`                    | Colors per repository, keyed by workspace folder name. A value is either a color string (the Command Center background; everything else is derived) or an object with a required `background` and optional overrides. | `object`  | `{}`       |
+| `toucan.sidebarBlock.enabled`     | Show a block in the repository color in the Explorer.                                                                                                                                                                 | `boolean` | `false`    |
+| `toucan.sidebarBlock.style`       | How strongly the sidebar block is colored.                                                                                                                                                                            | `string`  | `"full"`   |
+| `toucan.sidebarBlock.glyphSize`   | How large the glyph in the sidebar block is.                                                                                                                                                                          | `string`  | `"medium"` |
+| `toucan.experimental.searchEmoji` | **Experimental.** Show a colored emoji in the Command Center label. Changes `window.title` (Toucan asks first) and relies on internal VS Code behavior that may break in any release.                                 | `boolean` | `false`    |
 
 <!-- configs -->
 

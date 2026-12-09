@@ -36,6 +36,12 @@ Default: `"full"`
 
 How strongly the sidebar block is colored: `full` (default) or `muted`.
 
+## toucan.sidebarBlock.glyphSize
+
+Default: `"medium"`
+
+How large the glyph in the sidebar block is: `small` (32 px), `medium` (48 px, default) or `large` (64 px).
+
 ## toucan.experimental.searchEmoji
 
 Default: `false`
