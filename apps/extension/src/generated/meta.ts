@@ -57,12 +57,14 @@ export type ConfigKey =
   | "toucan.repos"
   | "toucan.sidebarBlock.enabled"
   | "toucan.sidebarBlock.style"
+  | "toucan.sidebarBlock.glyphSize"
   | "toucan.experimental.searchEmoji"
 
 export interface ConfigKeyTypeMap {
   "toucan.repos": Record<string, unknown>,
   "toucan.sidebarBlock.enabled": boolean,
   "toucan.sidebarBlock.style": ("full" | "muted"),
+  "toucan.sidebarBlock.glyphSize": ("small" | "medium" | "large"),
   "toucan.experimental.searchEmoji": boolean,
 }
 
@@ -70,6 +72,7 @@ export interface ConfigShorthandMap {
   repos: "toucan.repos",
   sidebarBlockEnabled: "toucan.sidebarBlock.enabled",
   sidebarBlockStyle: "toucan.sidebarBlock.style",
+  sidebarBlockGlyphSize: "toucan.sidebarBlock.glyphSize",
   experimentalSearchEmoji: "toucan.experimental.searchEmoji",
 }
 
@@ -77,6 +80,7 @@ export interface ConfigShorthandTypeMap {
   repos: Record<string, unknown>,
   sidebarBlockEnabled: boolean,
   sidebarBlockStyle: ("full" | "muted"),
+  sidebarBlockGlyphSize: ("small" | "medium" | "large"),
   experimentalSearchEmoji: boolean,
 }
 
@@ -121,6 +125,16 @@ export const configs = {
     default: "full",
   } as ConfigItem<"toucan.sidebarBlock.style">,
   /**
+   * How large the glyph in the sidebar block is.
+   * @key `toucan.sidebarBlock.glyphSize`
+   * @default `"medium"`
+   * @type `string`
+   */
+  sidebarBlockGlyphSize: {
+    key: "toucan.sidebarBlock.glyphSize",
+    default: "medium",
+  } as ConfigItem<"toucan.sidebarBlock.glyphSize">,
+  /**
    *
    * @key `toucan.experimental.searchEmoji`
    * @default `false`
@@ -136,6 +150,7 @@ export interface ScopedConfigKeyTypeMap {
   "repos": Record<string, unknown>,
   "sidebarBlock.enabled": boolean,
   "sidebarBlock.style": ("full" | "muted"),
+  "sidebarBlock.glyphSize": ("small" | "medium" | "large"),
   "experimental.searchEmoji": boolean,
 }
 
@@ -145,6 +160,7 @@ export const scopedConfigs = {
     "repos": {},
     "sidebarBlock.enabled": false,
     "sidebarBlock.style": "full",
+    "sidebarBlock.glyphSize": "medium",
     "experimental.searchEmoji": false,
   } satisfies ScopedConfigKeyTypeMap,
 }
@@ -155,6 +171,7 @@ export interface NestedConfigs {
     "sidebarBlock": {
       "enabled": boolean,
       "style": ("full" | "muted"),
+      "glyphSize": ("small" | "medium" | "large"),
     },
     "experimental": {
       "searchEmoji": boolean,
@@ -167,6 +184,7 @@ export interface NestedScopedConfigs {
   "sidebarBlock": {
     "enabled": boolean,
     "style": ("full" | "muted"),
+    "glyphSize": ("small" | "medium" | "large"),
   },
   "experimental": {
     "searchEmoji": boolean,

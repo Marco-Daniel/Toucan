@@ -102,7 +102,11 @@ export async function activate(context: ExtensionContext): Promise<void> {
       if (affects(configs.repos.key)) {
         refresh();
       }
-      if (affects(configs.sidebarBlockEnabled.key) || affects(configs.sidebarBlockStyle.key)) {
+      if (
+        affects(configs.sidebarBlockEnabled.key) ||
+        affects(configs.sidebarBlockStyle.key) ||
+        affects(configs.sidebarBlockGlyphSize.key)
+      ) {
         background({ what: "Sidebar block refresh", task: sidebar.settingsChanged() });
       }
       if (affects(configs.experimentalSearchEmoji.key)) {

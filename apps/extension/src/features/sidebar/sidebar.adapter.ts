@@ -23,8 +23,7 @@ import {
 // import types
 import type { Disposable, ExtensionContext, WebviewView, WebviewViewProvider } from "vscode";
 import type { Log } from "../../core/log.adapter.ts";
-import type { SidebarSettings } from "./sidebar.util.ts";
-import type { SidebarStyle } from "../../shared/model/model.types.ts";
+import type { SidebarLook, SidebarSettings } from "./sidebar.util.ts";
 import type { ActiveRepo } from "../../core/repo.adapter.ts";
 
 /**
@@ -139,6 +138,7 @@ export class SidebarBlock implements WebviewViewProvider, Disposable {
     if (!this.view || !repo) {
       return;
     }
+    const { style, glyphSize } = this.settings();
     this.view.webview.html = sidebarBlockHtml({
       name: repo.name,
       glyph: repo.config.glyph,
@@ -146,16 +146,18 @@ export class SidebarBlock implements WebviewViewProvider, Disposable {
         background: repo.config.background,
         overrides: repo.config.overrides,
       }),
-      style: this.settings().style,
+      style,
+      glyphSize,
     });
   }
 
   /** Enabled means: the setting is on and this repo has a color. */
-  private settings(): SidebarSettings & { style: SidebarStyle } {
+  private settings(): SidebarSettings & SidebarLook {
     const configuration = workspace.getConfiguration();
     return resolveSidebarSettings({
       enabled: configuration.get(configs.sidebarBlockEnabled.key),
       style: configuration.get(configs.sidebarBlockStyle.key),
+      glyphSize: configuration.get(configs.sidebarBlockGlyphSize.key),
       repo: this.repo()?.config,
     });
   }

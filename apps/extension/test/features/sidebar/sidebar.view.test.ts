@@ -14,13 +14,25 @@ const colors = deriveColors({ background: "#14939c" as Hex });
 
 describe("sidebarBlockHtml", () => {
   it("allows no scripts and only inline styles", () => {
-    const html = sidebarBlockHtml({ name: "toucan", glyph: "heart", colors, style: "full" });
+    const html = sidebarBlockHtml({
+      name: "toucan",
+      glyph: "heart",
+      colors,
+      style: "full",
+      glyphSize: "medium",
+    });
     expect(html).toContain(`content="default-src 'none'; style-src 'unsafe-inline';"`);
     expect(html).not.toMatch(/<script|\son\w+=/i);
   });
 
   it("paints the full style solid with the derived foreground", () => {
-    const html = sidebarBlockHtml({ name: "toucan", glyph: "square", colors, style: "full" });
+    const html = sidebarBlockHtml({
+      name: "toucan",
+      glyph: "square",
+      colors,
+      style: "full",
+      glyphSize: "medium",
+    });
     expect(html).not.toContain("var(--vscode-foreground)");
     expect(html).toContain("background: #14939c;");
     expect(html).toContain(`color: ${colors.foreground};`);
@@ -28,7 +40,13 @@ describe("sidebarBlockHtml", () => {
   });
 
   it("paints the muted style faint with glyph and name in the repo color", () => {
-    const html = sidebarBlockHtml({ name: "toucan", glyph: "square", colors, style: "muted" });
+    const html = sidebarBlockHtml({
+      name: "toucan",
+      glyph: "square",
+      colors,
+      style: "muted",
+      glyphSize: "medium",
+    });
     expect(html).toContain("background: #14939c40;");
     expect(html).toContain("color: #14939c;");
     // The name uses the theme's text color: the repo color on its own tint is too faint.
@@ -42,6 +60,7 @@ describe("sidebarBlockHtml", () => {
       glyph: "square",
       colors,
       style: "full",
+      glyphSize: "medium",
     });
     expect(html).toContain("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;&amp;&#39;");
     expect(html).not.toContain("<img");
@@ -49,7 +68,28 @@ describe("sidebarBlockHtml", () => {
 
   it("uses an opaque foreground even when an override is translucent", () => {
     const translucent = { ...colors, foreground: "#ffffff80" as Hex };
-    const html = sidebarBlockHtml({ name: "x", glyph: "bar", colors: translucent, style: "full" });
+    const html = sidebarBlockHtml({
+      name: "x",
+      glyph: "bar",
+      colors: translucent,
+      style: "full",
+      glyphSize: "medium",
+    });
     expect(html).toContain("color: #ffffff;");
+  });
+
+  it.each([
+    ["small", 32],
+    ["medium", 48],
+    ["large", 64],
+  ] as const)("draws the %s glyph %i px high", (glyphSize, px) => {
+    const html = sidebarBlockHtml({
+      name: "toucan",
+      glyph: "square",
+      colors,
+      style: "full",
+      glyphSize,
+    });
+    expect(html).toContain(` height="${px}" viewBox=`);
   });
 });

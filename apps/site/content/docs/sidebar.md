@@ -10,6 +10,10 @@ VS Code places the block among the Explorer's sections, below the folder tree by
 
 [`toucan.sidebarBlock.style`](/docs/settings#toucansidebarblockstyle) sets how strongly it's colored: `full` (default) is the solid repository color; `muted` is a faint tint with the glyph in full color and the name in the theme's text color.
 
+## Glyph size
+
+[`toucan.sidebarBlock.glyphSize`](/docs/settings#toucansidebarblockglyphsize) sets how large the glyph is: `small` (32 px), `medium` (48 px, default) or `large` (64 px).
+
 ## Showing and hiding
 
 VS Code adds the block to the Explorer collapsed, so in a workspace where it was already on it first shows as a "Toucan" header at the bottom; open it once and VS Code remembers. When you turn the setting on while the window runs, Toucan expands it for you once (switching the sidebar to the Explorer if it showed another view), in the window you are working in only (also when the change arrives through Settings Sync). Otherwise Toucan never switches the sidebar's view, and never expands a block you collapsed.
