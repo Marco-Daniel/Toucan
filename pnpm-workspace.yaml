@@ -6,7 +6,7 @@ packages:
 # One version of each tool shared by several packages.
 catalog:
   "@resvg/resvg-js": 2.6.2
-  "@types/node": 22.20.7
+  "@types/node": 22.20.8
   "@types/pngjs": 6.0.5
   # Stays exact even if the workspace's pinning rule below is ever relaxed:
   # oxlint's JS plugins are alpha and outside semver, so every bump must come as
